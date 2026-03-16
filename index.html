@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Austin Schandel Portfolio</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+overflow-x:hidden;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:black;
+display:flex;
+justify-content:center;
+gap:40px;
+padding:20px;
+z-index:10;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+section{
+display:none;
+padding:120px 40px;
+min-height:100vh;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-size:48px;
+}
+
+.tagline{
+color:orange;
+}
+
+.gallery{
+display:flex;
+gap:40px;
+overflow-x:auto;
+transform:rotate(-5deg);
+}
+
+.gallery img{
+height:320px;
+border-radius:10px;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.1);
+}
+
+.book{
+width:320px;
+height:420px;
+background:#5c3a1a;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:auto;
+box-shadow:0 30px 60px black;
+}
+
+canvas{
+background:white;
+width:100%;
+height:400px;
+}
+
+#disco{
+width:120px;
+height:120px;
+background:silver;
+border-radius:50%;
+margin:auto;
+cursor:pointer;
+}
+
+#spotlight{
+position:fixed;
+width:700px;
+height:700px;
+background:radial-gradient(circle,rgba(255,255,255,0.15),transparent);
+pointer-events:none;
+}
+
+.sticker{
+position:absolute;
+font-size:32px;
+cursor:grab;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="spotlight"></div>
+
+<nav>
+
+<button onclick="show('home')">Home</button>
+<button onclick="show('about')">About</button>
+<button onclick="show('resume')">Resume</button>
+<button onclick="show('media')">Media</button>
+<button onclick="show('tools')">Tools</button>
+<button onclick="show('contact')">Contact</button>
+
+</nav>
+
+<section id="home" class="active">
+
+<h1>Austin Schandel</h1>
+
+<p class="tagline">
+
+Music Business Student | Creative Portfolio
+
+</p>
+
+<h3>Word of the Day</h3>
+
+<p id="word"></p>
+
+<div class="sticker">🎵</div>
+<div class="sticker">📷</div>
+<div class="sticker">🎬</div>
+
+</section>
+
+<section id="about">
+
+<h1>About Me</h1>
+
+<p>
+
+Western Washington University  
+Music Business Major  
+
+Write your professional bio here.
+
+</p>
+
+</section>
+
+<section id="resume">
+
+<h1>Documents</h1>
+
+<div class="book">
+
+Page Flip Resume Placeholder
+
+</div>
+
+</section>
+
+<section id="media">
+
+<h1>Photo Gallery</h1>
+
+<div class="gallery">
+
+<img src="https://picsum.photos/500?1">
+<img src="https://picsum.photos/500?2">
+<img src="https://picsum.photos/500?3">
+
+</div>
+
+<h2>Music</h2>
+
+<audio controls></audio>
+
+<h2>Film</h2>
+
+<video controls width="500"></video>
+
+</section>
+
+<section id="tools">
+
+<h1>Tools + Mini Games</h1>
+
+<h2>Paint</h2>
+
+<canvas id="paint"></canvas>
+
+<h2>Disco</h2>
+
+<div id="disco"></div>
+
+</section>
+
+<section id="contact">
+
+<h1>Contact</h1>
+
+<p>Email: your@email.com</p>
+
+</section>
+
+<script>
+
+function show(page){
+
+document.querySelectorAll("section").forEach(p=>p.classList.remove("active"))
+
+document.getElementById(page).classList.add("active")
+
+}
+
+document.addEventListener("mousemove",e=>{
+
+let s=document.getElementById("spotlight")
+
+s.style.left=e.pageX+"px"
+s.style.top=e.pageY+"px"
+
+})
+
+const words=[
+
+"Creativity – expressing new ideas",
+"Innovation – building something new",
+"Collaboration – working with others",
+"Resilience – adapting to challenges"
+
+]
+
+document.getElementById("word").innerText=
+words[Math.floor(Math.random()*words.length)]
+
+const canvas=document.getElementById("paint")
+
+if(canvas){
+
+const ctx=canvas.getContext("2d")
+
+let paint=false
+
+canvas.onmousedown=()=>paint=true
+canvas.onmouseup=()=>paint=false
+
+canvas.onmousemove=e=>{
+
+if(!paint)return
+
+ctx.fillStyle="blue"
+
+ctx.beginPath()
+ctx.arc(e.offsetX,e.offsetY,10,0,Math.PI*2)
+ctx.fill()
+
+}
+
+}
+
+const disco=document.getElementById("disco")
+
+if(disco){
+
+disco.onclick=()=>{
+
+disco.style.transform="rotate(720deg)"
+disco.style.transition="2s"
+
+document.body.style.background="#000022"
+
+setTimeout(()=>{
+document.body.style.background="#0b0b0b"
+},2000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
